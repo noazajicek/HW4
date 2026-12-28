@@ -2,22 +2,33 @@ package il.ac.tau.cs.software1.starfleet.model;
 
 import java.util.Set;
 
-/*
- * A spaceship of any kind. DO NOT CHANGE THIS FILE.
- */
+
 public abstract class mySpaceship implements Spaceship {
+
+	// The name of the ship. It is unique: no two ships have the same name
 	protected String Name;
 	protected int CommissionYear;
 	protected float MaximalSpeed;
 	protected int FirePower;
 	protected Set<? extends CrewMember> CrewMembers;
 	protected int AnnualMaintenanceCost;
-
-	public mySpaceship(String name, int commissionYear, float maximalSpeed, int firePower, Set<? extends CrewMember> crewMembers, int annualMaintenanceCost) {
+	
+	public mySpaceship(String name, int commissionYear, float maximalSpeed, Set<? extends CrewMember> crewMembers, int annualMaintenanceCost) {
 		this.Name = name;
 		this.CommissionYear = commissionYear;
-		this.MaximalSpeed = maximalSpeed;
-		this.FirePower = firePower;
+
+		// The maximal speed of the ship, between 0 and 10
+		if(0 < maximalSpeed && maximalSpeed < 10) {
+			this.MaximalSpeed = maximalSpeed;
+		}
+		else if(maximalSpeed < 0) {
+			this.MaximalSpeed = 0;
+		}
+		else {
+			this.MaximalSpeed = 10;
+		}
+
+		this.FirePower = 10; // Every ship has a built-in fire power of 10
 		this.CrewMembers = crewMembers;
 		this.AnnualMaintenanceCost = annualMaintenanceCost;
 	}
@@ -53,3 +64,5 @@ public abstract class mySpaceship implements Spaceship {
 		return this.AnnualMaintenanceCost;
 	}
 }
+
+//TODO (Question 2): spaceships also need toString, equals and hashCode.

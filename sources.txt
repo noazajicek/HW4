@@ -6,6 +6,7 @@ src/il/ac/tau/cs/software1/starfleet/StarfleetApplication.java
 src/il/ac/tau/cs/software1/starfleet/model/Fleet.java
 src/il/ac/tau/cs/software1/starfleet/model/Cylon.java
 src/il/ac/tau/cs/software1/starfleet/model/Spaceship.java
+src/il/ac/tau/cs/software1/starfleet/model/mySpaceship.java
 src/il/ac/tau/cs/software1/starfleet/model/Bomber.java
 src/il/ac/tau/cs/software1/starfleet/model/CrewMember.java
 src/il/ac/tau/cs/software1/starfleet/model/Fighter.java
@@ -15,6 +16,7 @@ src/il/ac/tau/cs/software1/starfleet/model/FleetListener.java
 src/il/ac/tau/cs/software1/starfleet/model/ColonialViper.java
 src/il/ac/tau/cs/software1/starfleet/model/TransportShip.java
 src/il/ac/tau/cs/software1/starfleet/model/CrewWoman.java
+src/il/ac/tau/cs/software1/starfleet/model/myBattleShip.java
 src/il/ac/tau/cs/software1/starfleet/model/CylonRaider.java
 src/il/ac/tau/cs/software1/starfleet/model/myBasicCrewMember.java
 src/il/ac/tau/cs/software1/starfleet/model/StealthCruiser.java
