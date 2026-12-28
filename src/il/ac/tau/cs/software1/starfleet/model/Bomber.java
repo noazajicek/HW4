@@ -14,21 +14,21 @@ public class Bomber extends myBattleShip {
 	private int numberOfTechnicians;
 
 	public Bomber(String name, int commissionYear, float maximalSpeed, Set<CrewMember> crewMembers, List<Weapon> weapons, int numberOfTechnicians) {
+		super(name, commissionYear, maximalSpeed, crewMembers,
+				5000 + weapons.stream().mapToInt(Weapon::getAnnualMaintenanceCost).sum()
+						* (10 - clampTechnicians(numberOfTechnicians)) / 10,
+				weapons);
+		this.numberOfTechnicians = clampTechnicians(numberOfTechnicians);
+	}
 
-		if(numberOfTechnicians > 5){
-			numberOfTechnicians = 5;
+	private static int clampTechnicians(int numberOfTechnicians) {
+		if (numberOfTechnicians > 5) {
+			return 5;
 		}
-		else if(numberOfTechnicians < 0){
-			numberOfTechnicians = 0;
+		if (numberOfTechnicians < 0) {
+			return 0;
 		}
-		else{
-			this.numberOfTechnicians = numberOfTechnicians;
-		}
-
-		int weaponsCost = weapons.stream().mapToInt(Weapon::getAnnualMaintenanceCost).sum();
-		int annualMaintenanceCost = 5000 + weaponsCost * (10 - numberOfTechnicians) / 10;
-		super(name, commissionYear, maximalSpeed, crewMembers, annualMaintenanceCost, weapons);
-
+		return numberOfTechnicians;
 	}
 
 	// The number of technicians on the ship (between 0 and 5)

@@ -14,15 +14,17 @@ public class StealthCruiser extends Fighter {
 	static int StealthCruiserCount = 0;
 	static final int STAELTH_CRUISER_FACTOR = 50;
 	public StealthCruiser(String name, int commissionYear, float maximalSpeed, Set<CrewMember> crewMembers, List<Weapon> weapons) {
-		++StealthCruiserCount;
 		super(name, commissionYear, maximalSpeed, crewMembers, weapons);
-		int cost = this.getAnnualMaintenanceCost() + STAELTH_CRUISER_FACTOR * StealthCruiserCount;
-		this.AnnualMaintenanceCost = cost;
+		++StealthCruiserCount;
 	}
 
 	// Creates a stealth cruiser with the standard weapons (see the assignment document)
 	public StealthCruiser(String name, int commissionYear, float maximalSpeed, Set<CrewMember> crewMembers) {
-		++StealthCruiserCount;
 		this(name, commissionYear, maximalSpeed, crewMembers, List.of(new Weapon("Laser Cannons", 10, 100)));
+	}
+
+	@Override
+	public int getAnnualMaintenanceCost() {
+		return super.getAnnualMaintenanceCost() + STAELTH_CRUISER_FACTOR * StealthCruiserCount;
 	}
 }

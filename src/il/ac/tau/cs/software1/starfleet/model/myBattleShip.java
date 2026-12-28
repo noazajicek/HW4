@@ -4,16 +4,16 @@ import java.util.Set;
 import java.util.List;
 
 public class myBattleShip extends mySpaceship {
-    protected List<? extends Weapon> weaponList;
+    protected List<Weapon> weaponList;
     protected int FirePower;
 
-    public myBattleShip(String name, int commissionYear, float maximalSpeed, Set<? extends CrewMember> crewMembers, int annualMaintenanceCost, List<? extends Weapon> weaponList) {
+    public myBattleShip(String name, int commissionYear, float maximalSpeed, Set<? extends CrewMember> crewMembers, int annualMaintenanceCost, List<Weapon> weaponList) {
         super(name, commissionYear, maximalSpeed, crewMembers, annualMaintenanceCost);
         this.weaponList = weaponList;
         this.FirePower = 10 + weaponList.stream().mapToInt(Weapon::getFirePower).sum();
     }
 
-    public List<? extends Weapon> getWeapon() {
+    public List<Weapon> getWeapon() {
         return this.weaponList;
     }
 

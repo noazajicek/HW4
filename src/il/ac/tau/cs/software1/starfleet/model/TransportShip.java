@@ -14,7 +14,7 @@ public class TransportShip extends mySpaceship {
 	protected int PassengerCapacity;
 
 	public TransportShip(String name, int commissionYear, float maximalSpeed, Set<? extends CrewMember> crewMembers, int cargoCapacity, int passengerCapacity) {
-		super(name, commissionYear, maximalSpeed, 10, crewMembers, (3000 + 5 * cargoCapacity + 3 * passengerCapacity));
+		super(name, commissionYear, maximalSpeed, crewMembers, (3000 + 5 * cargoCapacity + 3 * passengerCapacity));
 		this.CargoCapacity = cargoCapacity;
 		this.PassengerCapacity = passengerCapacity;
 	}

@@ -14,7 +14,9 @@ public class Fighter extends myBattleShip {
 
 	// You may change the type of the parameter crewMembers to Set<? extends CrewMember>
 	public Fighter(String name, int commissionYear, float maximalSpeed, Set<CrewMember> crewMembers, List<Weapon> weapons) {
-		int annualMaintenanceCost = 2500 + weapons.stream().mapToInt(Weapon::getAnnualMaintenanceCost).sum() + (int)(1000 * maximalSpeed);
-		super(name, commissionYear, maximalSpeed, crewMembers, annualMaintenanceCost, weapons);
+		super(name, commissionYear, maximalSpeed, crewMembers,
+				2500 + weapons.stream().mapToInt(Weapon::getAnnualMaintenanceCost).sum()
+						+ (int)(1000 * maximalSpeed),
+				weapons);
 	}
 }
