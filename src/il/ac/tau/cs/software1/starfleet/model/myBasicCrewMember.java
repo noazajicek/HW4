@@ -1,0 +1,34 @@
+package il.ac.tau.cs.software1.starfleet.model;
+
+/*
+ * A crew member of any kind. DO NOT CHANGE THIS FILE.
+ */
+
+public class myBasicCrewMember implements CrewMember{
+
+	protected String Name;
+	protected int Age;
+	protected int YearsOfService;
+
+	public myBasicCrewMember(String name, int age, int years) {
+		this.Name = name;
+		this.Age = age;
+		this.YearsOfService = years;
+
+	}
+
+	// The name of the crew member. It is unique: no two crew members have the same name
+	public String getName(){
+		return this.Name;
+	}
+
+	// The age of the crew member, in Earth years
+	public int getAge(){
+		return this.Age;
+	}
+
+	// The number of years that the crew member has served in the fleet, in Earth years
+	public int getYearsInService(){
+		return this.YearsOfService;
+	}
+}
