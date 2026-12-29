@@ -1,10 +1,13 @@
 package il.ac.tau.cs.software1.starfleet.model;
 
 
+import java.util.ArrayList;
 import java.util.Collection;
+import java.util.Collections;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
+import java.util.stream.Collectors;
 
 
 public class StarfleetManager {
@@ -15,17 +18,27 @@ public class StarfleetManager {
 	 * name
 	 */
 	public static List<String> getShipDescriptionsSortedByFirePowerAndCommissionYear (Collection<Spaceship> fleet) {
-		// TODO (Question 4): implement
-		return null;
+		List<Spaceship> sortedShips = new ArrayList<>(fleet);
+		Collections.sort(sortedShips, (first, second) ->
+			first.getFirePower() != second.getFirePower()
+					? Integer.compare(second.getFirePower(), first.getFirePower())
+					: first.getCommissionYear() != second.getCommissionYear()
+							? Integer.compare(second.getCommissionYear(), first.getCommissionYear())
+							: first.getName().compareTo(second.getName()));
+
+		List<String> descriptions = new ArrayList<>();
+		for (Spaceship ship : sortedShips) {
+			descriptions.add(ship.toString());
+		}
+		return descriptions;
 	}
 
 	/**
 	 * Returns a map containing ship type names as keys (the class name) and the number of instances created for each type as values
 	 */
 	public static Map<String, Integer> getInstanceNumberPerClass(Collection<Spaceship> fleet) {
-		// TODO (Question 5): implement
-		return null;
-
+		return fleet.stream()
+			.collect(Collectors.groupingBy(name -> name.getClass().getSimpleName(), Collectors.summingInt(ship -> 1)));
 	}
 
 
