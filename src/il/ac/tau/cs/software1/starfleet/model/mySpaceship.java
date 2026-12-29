@@ -12,7 +12,7 @@ public abstract class mySpaceship implements Spaceship {
 	protected int FirePower;
 	protected Set<? extends CrewMember> CrewMembers;
 	protected int AnnualMaintenanceCost;
-	
+
 	public mySpaceship(String name, int commissionYear, float maximalSpeed, Set<? extends CrewMember> crewMembers, int annualMaintenanceCost) {
 		this.Name = name;
 		this.CommissionYear = commissionYear;
@@ -63,6 +63,23 @@ public abstract class mySpaceship implements Spaceship {
 	public int getAnnualMaintenanceCost(){
 		return this.AnnualMaintenanceCost;
 	}
+
+	@Override
+	public boolean equals(Object obj) {
+		if (this == obj) return true;
+		if (!(obj instanceof Spaceship)) return false;
+		Spaceship that = (Spaceship) obj;
+		return this.getName().equals(that.getName());
+	}
+
+	@Override
+	public int hashCode() {
+		return this.getName().hashCode();
+	}
+
+	@Override
+	public String toString() {
+		return "" + this.getClass().getSimpleName() + "\n\tName=" + this.getName() + "\n\tCommissionYear=" + this.getCommissionYear() + "\n\tMaximalSpeed=" + this.getMaximalSpeed() + "\n\tFirePower=" + this.getFirePower() + "\n\tCrewMembers=" + this.getCrewMembers().size() + "\n\tAnnualMaintenanceCost=" + this.getAnnualMaintenanceCost();
+	}
 }
 
-//TODO (Question 2): spaceships also need toString, equals and hashCode.

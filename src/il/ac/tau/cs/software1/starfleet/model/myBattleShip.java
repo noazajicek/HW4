@@ -3,7 +3,7 @@ package il.ac.tau.cs.software1.starfleet.model;
 import java.util.Set;
 import java.util.List;
 
-public class myBattleShip extends mySpaceship {
+public abstract class myBattleShip extends mySpaceship {
     protected List<Weapon> weaponList;
     protected int FirePower;
 
@@ -20,5 +20,10 @@ public class myBattleShip extends mySpaceship {
     @Override
     public int getFirePower() {
         return this.FirePower;
+    }
+
+    @Override
+    public String toString() {
+        return super.toString() + "\n\tWeaponArray=" + this.getWeapon();
     }
 }
