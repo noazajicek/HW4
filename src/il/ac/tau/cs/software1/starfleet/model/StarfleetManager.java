@@ -5,6 +5,7 @@ import java.util.ArrayList;
 import java.util.Collection;
 import java.util.Collections;
 import java.util.HashSet;
+import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
@@ -105,9 +106,18 @@ public class StarfleetManager {
 	 * Ships that have no officers are ignored.
 	 */
 	public static Map<Officer, Spaceship> getHighestRankingOfficerPerShip(Collection<Spaceship> fleet) {
-		// TODO (Question 8): implement
-		return null;
-
+		Map<Officer, Spaceship> highestRankingByShip = new HashMap<>();
+		for (Spaceship ship : fleet) {
+			Officer highestRankingOfficer = ship.getCrewMembers().stream()
+					.filter(Officer.class::isInstance)
+					.map(Officer.class::cast)
+					.max((first, second) -> first.getRank().compareTo(second.getRank()))
+					.orElse(null);
+			if (highestRankingOfficer != null) {
+				highestRankingByShip.put(highestRankingOfficer, ship);
+			}
+		}
+		return highestRankingByShip;
 	}
 
 	/*
