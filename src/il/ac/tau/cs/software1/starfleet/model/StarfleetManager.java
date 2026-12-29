@@ -4,6 +4,7 @@ package il.ac.tau.cs.software1.starfleet.model;
 import java.util.ArrayList;
 import java.util.Collection;
 import java.util.Collections;
+import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
@@ -46,8 +47,10 @@ public class StarfleetManager {
 	 * Returns the total annual maintenance cost of the fleet (which is the sum of maintenance costs of all the fleet's ships)
 	 */
 	public static int getTotalMaintenanceCost (Collection<Spaceship> fleet) {
-		// TODO (Question 6): implement
-		return 0;
+		return fleet.stream()
+			.map(Spaceship::getAnnualMaintenanceCost)
+			.mapToInt(Integer::intValue)
+			.sum();
 
 	}
 
@@ -56,8 +59,13 @@ public class StarfleetManager {
 	 * Returns a set containing the names of all the fleet's weapons installed on any ship
 	 */
 	public static Set<String> getFleetWeaponNames(Collection<Spaceship> fleet) {
-		// TODO (Question 7): implement
-		return null;
+		Set<String> weaponNames = new HashSet<>();
+		fleet.stream()
+			.filter(myBattleShip.class::isInstance)
+			.map(myBattleShip.class::cast)
+			.map(myBattleShip::getWeapon)
+			.forEach(weaponList -> weaponList.forEach(weapon -> weaponNames.add(weapon.getName())));
+		return weaponNames;
 
 	}
 
