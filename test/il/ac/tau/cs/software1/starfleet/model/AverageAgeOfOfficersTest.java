@@ -43,10 +43,10 @@ class AverageAgeOfOfficersTest {
                 new Cylon("Six", 5, 2, 6)));        // not an officer
         fleet.add(shipWithCrew("USS Arava",
                 new Officer("Maya", 52, 30, OfficerRank.Admiral),
-                new Officer("Hila", 28, 5, OfficerRank.Lieutenant)));
+                new Officer("Hila", 25, 5, OfficerRank.Lieutenant)));
 
-        // (35 + 29 + 52 + 28) / 4
-        assertEquals(36.0f, StarfleetManager.getAverageAgeOfFleetOfficers(fleet));
+        // (35 + 29 + 52 + 25) / 4
+        assertEquals(35.25f, StarfleetManager.getAverageAgeOfFleetOfficers(fleet));
     }
 
     // TODO (Question 10): replace this test with a test of your own, which fails because of
