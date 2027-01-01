@@ -70,7 +70,7 @@ public class ShipsTableModel extends AbstractTableModel {
 		case 0:
 			return String.valueOf(ship.getName());
 		case 1:
-			return ship.getClass().getSimpleName();
+			return String.valueOf(ship.getClass().getSimpleName());
 		case 2:
 			return Integer.valueOf(ship.getCommissionYear());
 		case 3:
